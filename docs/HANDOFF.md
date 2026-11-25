@@ -914,3 +914,8 @@ regenerados con la pieza ancha. `tools/build_site.sh` → `dist/`. Capturas de a
   "MEDELLÍN COLOMBIA". El muro oscuro sale transparente en la máscara alpha de `graffiti.js`, así que en
   la escena se ve la pared 3D. Capturas: `generated/renders/sweep/hero_*_sinsimbolos.png`.
   `poster.jpg`/`og.jpg` regenerados con `node tools/make_poster.mjs`; `dist/` rearmado.
+- **Capturas reales de Amaranthus Gold** (antes eran mockups IA de "Luxuria"/"Amaranth" que no eran la tienda):
+  `export/img/amaranthus-desktop.webp` 1600×979 = captura que pasó Sebastián, recortada a x<2280 para quitar
+  la miniatura flotante de macOS; `amaranthus-movil.webp` 600×1060 = captura headless de amaranthusgold.com
+  como iPhone (390×844 @3x), recortada arriba (sin el botón de WhatsApp). Originales en
+  `generated/mockups/amaranthus-*-real.png`. `width/height` y `alt` del HTML actualizados.
