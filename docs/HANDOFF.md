@@ -902,3 +902,15 @@ regenerados con la pieza ancha. `tools/build_site.sh` → `dist/`. Capturas de a
 - **WhatsApp** (+57 320 664 8234): botón flotante `#wa` (aparece tras media pantalla, se oculta con contacto a la vista; en móvil solo el ícono), enlace en contacto y `telephone` en el JSON-LD. Mensaje prellenado.
 - Siguiente paso hablado: pauta en Instagram con la cuenta en 0 seguidores. Pendientes para eso: analítica
   (no hay ninguna), CTA directo a WhatsApp de trabajo, dominio propio, contenido mínimo en el perfil.
+
+## Sesión 15 (2026-11-25) — tuteo y grafiti sin Metrocable ni colibrí
+
+- **Texto tuteado** (pedido: "la página tiene como acento argentino"): fuera el voseo en `export/index.html`
+  — "Mueve el mouse / Haz clic", "Arrastra el dedo / Tócalo", "tú no pierdes una venta",
+  "Cuéntame qué necesitas", botón flotante "Escríbeme". Regla: tuteo colombiano, nunca voseo.
+- **Grafiti sin Metrocable ni colibrí (ni su corona)**: `tools/clean_graffiti.py` pinta encima muro limpio
+  (mosaico espejado de la esquina inferior derecha) partiendo de `generated/graffiti/wide_a.png`
+  (intacto) → `generated/graffiti/wide_a_limpio.png` + `export/img/graffiti.webp`. Se queda el sello
+  "MEDELLÍN COLOMBIA". El muro oscuro sale transparente en la máscara alpha de `graffiti.js`, así que en
+  la escena se ve la pared 3D. Capturas: `generated/renders/sweep/hero_*_sinsimbolos.png`.
+  `poster.jpg`/`og.jpg` regenerados con `node tools/make_poster.mjs`; `dist/` rearmado.
