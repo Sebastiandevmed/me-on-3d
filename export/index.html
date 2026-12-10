@@ -2,6 +2,25 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Sebastián Escobar — desarrollo web desde Medellín</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-44VJ4SNVDM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-44VJ4SNVDM');
+  // Clics de contacto como eventos propios: WhatsApp, correo y LinkedIn.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.href, canal =
+      /wa\.me\/573002212495/.test(h) ? 'bot_demo' :
+      /wa\.me\//.test(h) ? 'whatsapp' :
+      /^mailto:/.test(h) ? 'email' :
+      /linkedin\.com/.test(h) ? 'linkedin' : null;
+    if (canal) gtag('event', 'contacto', { canal: canal, ubicacion: a.id || (a.closest('section') || {}).id || '' });
+  });
+</script>
 <meta name="description" content="Sebastián Escobar, desarrollador web en Medellín. Tiendas Shopify rápidas que venden, bots de WhatsApp que atienden pedidos solos y sistemas listos para tu negocio.">
 <meta name="theme-color" content="#05060a">
 <meta name="color-scheme" content="dark">
