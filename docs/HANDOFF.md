@@ -2,7 +2,7 @@
 
 Documento de traspaso para continuar en una conversación nueva con el mismo flujo de trabajo. Se actualiza en cada hito.
 
-**Última actualización:** 2026-11-25 (sesión 14: neblina cálida 3D→proyectos, tarjetas derechas en móvil, textos comerciales; antes — sesión 13, rama `calidad-avatar`: el grafiti pasó a ser una pieza 3:2 de 2.4 m que cubre la pared lateral de punta a punta y tiene RELIEVE real (capas apiladas de 6 cm + sombra de contacto + contorno cel recortado por la silueta, ver "Sesión 13"); el pre-pase del contorno acepta ahora `userData.outlineMaterial` / `userData.outline === false` por malla; encuadre vertical del hero rehecho para la pieza ancha. Antes — sesión 12: grafiti cuadrado + neones; sesión 11: cáscara interior contra las grietas. Pendiente del usuario: capturas de PipeBot, links de contacto, dominio)
+**Última actualización:** 2026-12-10 (sesión 16: Google Analytics 4 en la landing, PR #2 fusionado a `main`; antes — sesión 14: neblina cálida 3D→proyectos, tarjetas derechas en móvil, textos comerciales; antes — sesión 13, rama `calidad-avatar`: el grafiti pasó a ser una pieza 3:2 de 2.4 m que cubre la pared lateral de punta a punta y tiene RELIEVE real (capas apiladas de 6 cm + sombra de contacto + contorno cel recortado por la silueta, ver "Sesión 13"); el pre-pase del contorno acepta ahora `userData.outlineMaterial` / `userData.outline === false` por malla; encuadre vertical del hero rehecho para la pieza ancha. Antes — sesión 12: grafiti cuadrado + neones; sesión 11: cáscara interior contra las grietas. Pendiente del usuario: capturas de PipeBot, links de contacto, dominio)
 
 ## Cómo retomar
 
@@ -919,3 +919,18 @@ regenerados con la pieza ancha. `tools/build_site.sh` → `dist/`. Capturas de a
   la miniatura flotante de macOS; `amaranthus-movil.webp` 600×1060 = captura headless de amaranthusgold.com
   como iPhone (390×844 @3x), recortada arriba (sin el botón de WhatsApp). Originales en
   `generated/mockups/amaranthus-*-real.png`. `width/height` y `alt` del HTML actualizados.
+
+## Sesión 16 (2026-12-10) — Google Analytics 4
+
+- **GA4** con ID de medición `G-44VJ4SNVDM`: etiqueta `gtag.js` en el `<head>` de `export/index.html`
+  (justo después del viewport). No hay CSP, así que no hizo falta tocar `_headers`.
+- **Evento `contacto`**: un listener delegado de clics en el documento lo dispara al tocar un enlace de
+  contacto, con `canal` = `bot_demo` (wa.me/573002212495, "Probar el bot"), `whatsapp` (otros wa.me),
+  `email` (mailto) o `linkedin`, y `ubicacion` = id del enlace (p. ej. `wa`, el flotante) o de su `section`.
+  Para verlos en informes hay que registrar `canal` y `ubicacion` como dimensiones personalizadas
+  (alcance de evento) en GA → Administrar → Definiciones personalizadas (pendiente del usuario).
+- Sin banner de cookies (público Colombia); agregar uno si se apunta a la UE.
+- Flujo: rama `google-analytics` (2 commits: código + `build(dist)`), PR #2 → `main`, fusionado
+  (7a4de2f); el workflow de Pages publicó en https://sebastiandevmed.github.io/me-on-3d/ y la etiqueta
+  está en el sitio en vivo. El PR #1 (`calidad-avatar`) sigue abierto sin tocar.
+- Pendiente de la lista de la sesión 14: analítica ✅; faltan dominio propio (y `canonical`) y contenido del perfil.
