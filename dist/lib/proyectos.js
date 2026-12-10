@@ -4,8 +4,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 window.__muroGsap = true;
 
-// Colores de marca de cada proyecto, sin la -x hex para interpolar rgb.
-const COLORES = ['#e03989', '#9db26f', '#4090ff'];
+// Los colores de marca salen del --pColor de cada muro (hex #rrggbb) para interpolar rgb.
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 
 export function animaProyectos() {
@@ -14,6 +13,7 @@ export function animaProyectos() {
   const muros = gsap.utils.toArray('.muro');
   if (!muros.length || !sec || !tint) return;
   window.__muroST = muros.length;
+  const COLORES = muros.map((m) => m.style.getPropertyValue('--pColor').trim() || '#808080');
 
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // En movil la galeria no tiene margen: los viajes laterales cortaban los titulos contra el

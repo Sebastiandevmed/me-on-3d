@@ -221,6 +221,20 @@ body[data-3d="none"] #hero::after{content:"";position:absolute;inset:0;z-index:0
 .lugar{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--niebla)}
 .lugar a{color:var(--pColor)}
 
+/* vitrina: los proyectos de un vistazo antes de los muros; cada tarjeta salta a su caso. */
+.vitrina{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+.vitrina a{position:relative;display:grid;gap:.25rem;text-decoration:none;color:var(--papel);
+  border-radius:14px;padding:.55rem .55rem .8rem;background:color-mix(in srgb,var(--papel) 4%,transparent);
+  border:1px solid color-mix(in srgb,var(--pColor) 22%,transparent);
+  transition:transform .2s ease,border-color .2s ease}
+.vitrina a:hover,.vitrina a:focus-visible{transform:translateY(-4px);border-color:var(--pColor)}
+.vitrina img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:9px;margin-bottom:.45rem}
+.vitrina .v-num{position:absolute;top:.95rem;left:.95rem;font-size:.68rem;font-weight:600;letter-spacing:.08em;
+  color:var(--pColor);background:color-mix(in srgb,var(--noche) 75%,transparent);border-radius:999px;padding:.3rem .55rem}
+.vitrina b{font-weight:500;font-size:.98rem;padding:0 .2rem}
+.vitrina small{color:var(--niebla);font-size:.78rem;padding:0 .2rem}
+@media (max-width:900px){.vitrina{grid-template-columns:repeat(2,1fr);gap:.7rem}}
+
 /* fila de mockups: desktop manda, movil acompania. La imagen es el "prueba que existe". */
 .medios{display:grid;grid-template-columns:1fr .42fr;gap:1.1rem;margin:1.7rem 0 2.2rem;align-items:end}
 .mockup{margin:0;border-radius:14px;overflow:hidden;background:#0a0d13;position:relative;line-height:0;
@@ -405,10 +419,17 @@ footer .dentro{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wra
     <div class="dentro">
       <p class="kicker">Proyectos</p>
       <h2>Resultados reales para negocios reales</h2>
-      <p class="bajada">Una tienda de lujo en producción, una marca construida desde cero y un vendedor que toma pedidos por WhatsApp solo. Problemas distintos, la misma exigencia.</p>
+      <p class="bajada">Dos tiendas Shopify vendiendo hoy, una marca construida desde cero y un vendedor que toma pedidos por WhatsApp solo. Problemas distintos, la misma exigencia.</p>
+
+      <nav class="vitrina" aria-label="Proyectos de un vistazo">
+        <a href="#p-amaranthus" style="--pColor:#e03989"><img src="img/amaranthus-desktop.webp" alt="" loading="lazy" width="1600" height="979"><span class="v-num">01</span><b>Amaranthus Gold</b><small>Tienda Shopify · en vivo</small></a>
+        <a href="#p-selectiva" style="--pColor:#d4a5a5"><img src="img/selectiva-desktop.webp" alt="" loading="lazy" width="1600" height="979"><span class="v-num">02</span><b>Selectiva Fit</b><small>Tienda Shopify · en vivo</small></a>
+        <a href="#p-holistic" style="--pColor:#9db26f"><img src="img/holistic-desktop.webp" alt="" loading="lazy" width="1200" height="672"><span class="v-num">03</span><b>Holistic Eco·Hotel</b><small>Marca y sitio web</small></a>
+        <a href="#p-pipebot" style="--pColor:#4090ff"><img src="img/pipebot-desktop.webp" alt="" loading="lazy" width="1200" height="672"><span class="v-num">04</span><b>PipeBot</b><small>Bot de ventas WhatsApp</small></a>
+      </nav>
 
       <div class="galeria">
-        <article class="muro" style="--pColor:#e03989;--pContra:#fff" data-dir="-1">
+        <article class="muro" id="p-amaranthus" style="--pColor:#e03989;--pContra:#fff" data-dir="-1">
           <span class="num-fondo" aria-hidden="true">01</span>
           <div class="muro-inner">
             <div class="muro-titulo">
@@ -439,8 +460,35 @@ footer .dentro{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wra
           </div>
         </article>
 
-        <article class="muro" style="--pColor:#9db26f;--pContra:#07090a" data-dir="1">
+        <article class="muro" id="p-selectiva" style="--pColor:#d4a5a5;--pContra:#0f0f0f" data-dir="1">
           <span class="num-fondo" aria-hidden="true">02</span>
+          <div class="muro-inner">
+            <div class="muro-titulo">
+              <p class="kicker">Ropa deportiva femenina · Shopify</p>
+              <h3>Selectiva Fit</h3>
+              <p class="resumen">
+                <span class="estado vivo">En producción</span>
+                <span class="lugar">· <a href="https://selectivafit.shop" rel="noopener">selectivafit.shop</a></span>
+              </p>
+            </div>
+            <div class="medios">
+              <figure class="mockup principal"><img src="img/selectiva-desktop.webp" alt="Portada de selectivafit.shop en escritorio: Moda que realza tu esencia." loading="lazy" width="1600" height="979"><figcaption>Escritorio</figcaption></figure>
+              <figure class="mockup movil"><img src="img/selectiva-movil.webp" alt="Portada de selectivafit.shop en celular." loading="lazy" width="600" height="1060"><figcaption>Celular</figcaption></figure>
+            </div>
+            <div class="cuerpo">
+              <p>La tienda de una marca de ropa deportiva, hecha desde cero: armé el catálogo a partir de las fotos y audios que la dueña me mandaba por WhatsApp, diseñé un tema Shopify a la medida de su marca y dejé la tienda abierta al público con dominio propio.</p>
+              <p class="decision">La dueña sube productos sola y la tienda se ordena sola. Diez categorías automáticas clasifican cada prenda por su nombre, y el botón de WhatsApp manda la prenda y su enlace para cerrar la venta en el chat.</p>
+              <ul class="tags" role="list"><li>Shopify OS 2.0</li><li>Tema a la medida</li><li>155 productos</li><li>Venta por WhatsApp</li></ul>
+              <div class="acciones">
+                <a class="btn solido" href="https://selectivafit.shop" rel="noopener">Ver la tienda en vivo <span class="flecha">→</span></a>
+                <a class="btn borde" href="mailto:sebastianmedev@gmail.com?subject=Selectiva%20Fit">Quiero una tienda así <span class="flecha">→</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="muro" id="p-holistic" style="--pColor:#9db26f;--pContra:#07090a" data-dir="-1">
+          <span class="num-fondo" aria-hidden="true">03</span>
           <div class="muro-inner">
             <div class="muro-titulo">
               <p class="kicker">Eco-hotel · Consultoría</p>
@@ -475,8 +523,8 @@ footer .dentro{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wra
           </div>
         </article>
 
-        <article class="muro" style="--pColor:#4090ff;--pContra:#05060a" data-dir="-1">
-          <span class="num-fondo" aria-hidden="true">03</span>
+        <article class="muro" id="p-pipebot" style="--pColor:#4090ff;--pContra:#05060a" data-dir="1">
+          <span class="num-fondo" aria-hidden="true">04</span>
           <div class="muro-inner">
             <div class="muro-titulo">
               <p class="kicker">Distribuidora de snacks · WhatsApp</p>
@@ -742,14 +790,16 @@ window.__landing = {
 // Corre con y sin escena: el hilo de secciones tiene que seguir al scroll igual.
 const visible = new Map();
 const io = new IntersectionObserver((ent) => {
-  for (const e of ent) visible.set(e.target.id, e.intersectionRatio);
+  // Parte de la VENTANA que ocupa cada seccion, no parte de la seccion: #proyectos mide varias
+  // pantallas y su intersectionRatio nunca pasaba de ~0.1, asi que perdia contra stack.
+  for (const e of ent) visible.set(e.target.id, e.intersectionRect.height / (e.rootBounds ? e.rootBounds.height : innerHeight));
   let mejor = actual, r = 0;
   for (const [id, v] of visible) if (v > r) { r = v; mejor = id; }
   if (mejor === actual) return;
   actual = mejor;
   marcarPunto();
   if (alEntrar && !plan()) alEntrar(actual);
-}, { threshold: [0, .15, .3, .5, .7, .9] });
+}, { threshold: Array.from({ length: 41 }, (_, i) => i / 40) });
 for (const id of ORDEN) { const el = document.getElementById(id); if (el) io.observe(el); }
 
 for (const b of document.querySelectorAll('.copiar')) {
