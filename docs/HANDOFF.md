@@ -928,7 +928,8 @@ regenerados con la pieza ancha. `tools/build_site.sh` → `dist/`. Capturas de a
   contacto, con `canal` = `bot_demo` (wa.me/573002212495, "Probar el bot"), `whatsapp` (otros wa.me),
   `email` (mailto) o `linkedin`, y `ubicacion` = id del enlace (p. ej. `wa`, el flotante) o de su `section`.
   Para verlos en informes hay que registrar `canal` y `ubicacion` como dimensiones personalizadas
-  (alcance de evento) en GA → Administrar → Definiciones personalizadas (pendiente del usuario).
+  (alcance de evento) en GA → Administrar → Definiciones personalizadas: HECHO el 2026-12-10, dimensiones
+  "Canal" (`canal`) y "Ubicación" (`ubicacion`). Solo cuentan datos desde su creación, no hacia atrás.
 - Sin banner de cookies (público Colombia); agregar uno si se apunta a la UE.
 - Flujo: rama `google-analytics` (2 commits: código + `build(dist)`), PR #2 → `main`, fusionado
   (7a4de2f); el workflow de Pages publicó en https://sebastiandevmed.github.io/me-on-3d/ y la etiqueta
