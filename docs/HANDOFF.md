@@ -934,3 +934,23 @@ regenerados con la pieza ancha. `tools/build_site.sh` → `dist/`. Capturas de a
   (7a4de2f); el workflow de Pages publicó en https://sebastiandevmed.github.io/me-on-3d/ y la etiqueta
   está en el sitio en vivo. El PR #1 (`calidad-avatar`) sigue abierto sin tocar.
 - Pendiente de la lista de la sesión 14: analítica ✅; faltan dominio propio (y `canonical`) y contenido del perfil.
+
+## Sesión 16 (cont.) — Selectiva Fit y vitrina de proyectos
+
+- **Selectiva Fit** (`~/Desktop/Selectiva Fit`, tienda en vivo en https://selectivafit.shop) entra como proyecto 02,
+  después de Amaranthus; Holistic pasa a 03 y PipeBot a 04 (`data-dir` alterna -1/1/-1/1). Color `--pColor:#d4a5a5`
+  (palo rosa de la marca). Copy sin cifras de ventas: catálogo armado desde el chat de WhatsApp, tema OS 2.0 a medida,
+  155 productos, 10 categorías automáticas, botón de WhatsApp con la prenda.
+- **Capturas reales** con `tools/site_shot.mjs <url> <nombre>` (Chrome headless, escritorio 1600×979 y celular
+  390×689 @2x; `OCULTAR` = selectores a esconder, `CSS` = reglas extra). Para Selectiva:
+  `OCULTAR='.sf-wa-float,.sf-popup' CSS='[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}'`.
+  Originales en `generated/mockups/selectiva-*-real.png`; webp en `export/img/selectiva-{desktop,movil}.webp`
+  (móvil reescalado a 600×1060 con `sips`, `cwebp -q 82`).
+- **Vitrina** (`nav.vitrina`, antes de `.galeria`): 4 tarjetas con la captura de escritorio, número, nombre y tipo;
+  cada una salta a su muro (`#p-amaranthus`, `#p-selectiva`, `#p-holistic`, `#p-pipebot`). 4 columnas, 2 bajo 900 px.
+- `lib/proyectos.js`: los colores del tinte de fondo salen del `--pColor` de cada muro (antes una lista fija de 3,
+  que con un 4.º muro tiraba `TypeError … 'slice'`).
+- **Hilo de secciones**: el IntersectionObserver ahora mide qué parte de la VENTANA ocupa cada sección
+  (`intersectionRect.height / rootBounds.height`, 41 umbrales). Con 4 muros #proyectos mide tantas pantallas que su
+  `intersectionRatio` nunca pasaba el umbral y el 3D seguía encendido con el hilo en "stack".
+- Verificación: `node tools/landing_probe.mjs` → `LANDING OK`.
